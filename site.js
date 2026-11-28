@@ -75,7 +75,7 @@ render();
 if(window.fetch)fetch('/data/leaderboard.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.weekly){D=j;render()}}).catch(function(){})}
 var y=$('#yr');if(y)y.textContent=new Date().getFullYear();
 })();
-(function(){var h=document.querySelector('.hart'),s=document.querySelector('.dhero');if(!h||!s||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover)').matches)return;s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();h.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*-18+'px');h.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*-14+'px')});s.addEventListener('pointerleave',function(){h.style.setProperty('--px','0px');h.style.setProperty('--py','0px')})})();
+(function(){var h=document.querySelector('.hk,.hart'),s=document.querySelector('.dhero');if(!h||!s||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover)').matches)return;s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();h.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*-18+'px');h.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*-14+'px')});s.addEventListener('pointerleave',function(){h.style.setProperty('--px','0px');h.style.setProperty('--py','0px')})})();
 /* article contents on phones: a "Contents" button at the start of the sticky chip row opens the full list as a sheet */
 (function(){var d=document,toc=d.querySelector('.doc .toc');if(!toc)return;
 var links=[].slice.call(toc.querySelectorAll('a'));if(links.length<3)return;
