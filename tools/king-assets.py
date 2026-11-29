@@ -5,7 +5,7 @@ Writes:
   img/stage/stage-ambient.webp                     a heavily blurred copy used as the full-bleed glow behind the hero
   img/king/<pose>.webp, <pose>-sm.webp             transparent cutouts, trimmed to the figure
   logo-80.webp, logo-96/192/512.png, favicon-32/48.png, apple-touch-icon.png   the crest: King's head in a gold ring
-  fonts/luckiest-guy.woff2, fonts/poppins-{600,800}.woff2                     Latin subsets
+  og-image.jpg                                                                 the link-preview image
 The art itself is never redrawn or recoloured: only trimmed, scaled, mirrored and (for the ambient glow) blurred.
 Needs Pillow, numpy and fonttools (+ brotli)."""
 import os, subprocess, sys
@@ -109,12 +109,8 @@ crest(180 * 2, pad_bg=True).resize((180, 180), Image.LANCZOS).convert('RGB').sav
 print('wrote apple-touch-icon.png')
 
 # ---------- fonts ----------
-UNI = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+2713'
-for src, out in (('LuckiestGuy-Regular.ttf', 'luckiest-guy.woff2'), ('Poppins-Bold.ttf', 'poppins-700.woff2'),
-                 ('Poppins-ExtraBold.ttf', 'poppins-800.woff2')):
-    subprocess.run([sys.executable, '-m', 'fontTools.subset', os.path.join(KIT, 'fonts', src), '--unicodes=' + UNI,
-                    '--flavor=woff2', '--layout-features=kern,liga', '--output-file=' + P('fonts', out)], check=True)
-    print('wrote fonts/' + out, os.path.getsize(P('fonts', out)))
+# Montserrat (SIL OFL) is self-hosted from fonts/montserrat-{600,700,800}.woff2 (Latin subset from @fontsource/montserrat 5.1.0);
+# brand/king-kit/fonts/Montserrat-{700,800}.ttf are the same files unpacked, for drawing the share image below.
 
 # ---------- social share image (1200 x 630) ----------
 from PIL import ImageFont
@@ -138,12 +134,11 @@ def gold_text(img, xy, text, font):
     img.alpha_composite(Image.fromarray(np.dstack([col, np.array(m)]).astype(np.uint8), 'RGBA'))
 logo = big.resize((92, 92), Image.LANCZOS); og.alpha_composite(logo, (64, 48))
 dr = ImageDraw.Draw(og)
-dr.text((170, 72), 'Monster', font=fnt('LuckiestGuy-Regular.ttf', 40), fill=(255, 255, 255))
-dr.text((170 + dr.textlength('Monster', font=fnt('LuckiestGuy-Regular.ttf', 40)), 72), 'HQ', font=fnt('LuckiestGuy-Regular.ttf', 40), fill=(255, 200, 70))
-gold_text(og, (64, 196), 'One Monster.', fnt('Poppins-ExtraBold.ttf', 78))
-gold_text(og, (64, 290), 'Three platforms.', fnt('Poppins-ExtraBold.ttf', 78))
-dr.text((66, 410), 'Sweeps.Monster  ·  MonsterSweeps  ·  MonsterPay', font=fnt('Poppins-Bold.ttf', 27), fill=(210, 184, 255))
-pill = fnt('Poppins-Bold.ttf', 22); x = 66
+gold_text(og, (170, 70), 'MonsterHQ', fnt('Montserrat-800.ttf', 40))
+gold_text(og, (64, 196), 'One Monster.', fnt('Montserrat-800.ttf', 74))
+gold_text(og, (64, 290), 'Three platforms.', fnt('Montserrat-800.ttf', 74))
+dr.text((66, 410), 'Sweeps.Monster  ·  MonsterSweeps  ·  MonsterPay', font=fnt('Montserrat-700.ttf', 26), fill=(210, 184, 255))
+pill = fnt('Montserrat-700.ttf', 21); x = 66
 for label in ('21+ only', 'Four official sites', 'Play responsibly'):
     w = dr.textlength(label, font=pill) + 40
     dr.rounded_rectangle((x, 480, x + w, 526), radius=23, outline=(255, 200, 70), width=2, fill=(40, 12, 60))
