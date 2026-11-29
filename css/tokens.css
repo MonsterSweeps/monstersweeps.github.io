@@ -1,9 +1,8 @@
 /* MonsterSweeps design tokens, "The King's Stage": royal velvet purple, stage gold, spotlight.
    Loaded first on every page; css/home.css and /site.css build on these. Variable names are kept from the
-   previous system so every page picks up the new look; --lux, --goldGrad and --velvet are new. */
-@font-face{font-family:PoppinsW;src:url(/fonts/poppins-700.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:PoppinsW;src:url(/fonts/poppins-800.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:LuckiestW;src:url(/fonts/luckiest-guy.woff2) format("woff2");font-weight:400;font-display:swap}
+   previous system so every page picks up the new look; --goldGrad and --velvet are new. */
+@font-face{font-family:MontserratW;src:url(/fonts/montserrat-700.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:MontserratW;src:url(/fonts/montserrat-800.woff2) format("woff2");font-weight:800 900;font-display:swap}
 @font-face{font-family:InterW;src:url(/fonts/inter-400.woff2) format("woff2"),url(/fonts/inter-400.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:InterW;src:url(/fonts/inter-600.woff2) format("woff2"),url(/fonts/inter-600.woff) format("woff");font-weight:600;font-display:swap}
 :root{
@@ -27,9 +26,9 @@
   --coinShadow:0 1px 0 rgba(255,255,255,.7) inset,0 -3px 0 rgba(150,80,0,.32) inset,0 0 0 1px rgba(232,150,15,.6),0 14px 34px -12px rgba(255,190,40,.6);
   --coinShadowHi:0 1px 0 rgba(255,255,255,.7) inset,0 -3px 0 rgba(150,80,0,.32) inset,0 0 0 1px rgba(232,150,15,.6),0 22px 44px -12px rgba(255,190,40,.85);
   --cardShadow:0 1px 0 rgba(255,255,255,.07) inset,0 30px 60px -30px rgba(4,0,12,.9);
-  /* type: Poppins for headings, Luckiest Guy for the wordmark and rare showpieces, Inter for reading */
-  --d:PoppinsW,Poppins,"Avenir Next","Segoe UI",system-ui,sans-serif;
-  --lux:LuckiestW,"Luckiest Guy",PoppinsW,Impact,sans-serif;
+  /* type: Montserrat for the wordmark and headings, Inter for reading */
+  --d:MontserratW,Montserrat,"Avenir Next","Segoe UI",system-ui,sans-serif;
+  --lux:var(--d);
   --b:InterW,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --ease:cubic-bezier(.22,.8,.24,1);
   --r-lg:24px;--r-md:18px;--r-sm:12px
@@ -54,7 +53,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
   background:linear-gradient(180deg,#2a0b52,#14042a);border-radius:26px 26px 0 0;box-shadow:0 -1px 0 var(--line2),0 -30px 60px -20px rgba(0,0,0,.7);transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
 .ms-sheet.on .ms-scrim{opacity:1}.ms-sheet.on .ms-panel{transform:none}
 .ms-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
-.ms-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:400 21px/1 var(--lux);letter-spacing:.02em}.ms-brand img{filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}.ms-brand b{font-weight:400;color:var(--gold)}
+.ms-brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 var(--d);letter-spacing:-.01em}.ms-brand img{filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}.ms-brand b{font-weight:800}
 .ms-x{width:48px;height:48px;border-radius:14px;border:0;background:rgba(255,255,255,.06);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 .ms-list{list-style:none;margin:6px 0 14px;padding:0}
 .ms-list a{display:flex;align-items:center;min-height:56px;padding:0 6px;font:600 18px var(--b);color:var(--bone);text-decoration:none;border-bottom:1px solid var(--line)}
@@ -120,3 +119,33 @@ html.wp-lock,html.wp-lock body{overflow:hidden}
 .is-soon,.is-soon.btn,.is-soon.gold,.is-soon.lgx{display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04)!important;color:var(--mute)!important;
   box-shadow:inset 0 0 0 1.5px var(--line2)!important;cursor:default;transform:none!important;text-shadow:none}
 .is-soon::after,.is-soon::before{content:none!important}
+
+/* the wordmark: MonsterHQ, all in stage gold */
+.brand span,.ms-brand span{background:var(--goldGrad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 8px rgba(232,150,15,.25))}
+.brand b,.ms-brand b{color:inherit}
+
+/* ---------- phones: one navigation (the bottom bar), footer groups that open on tap ---------- */
+.ms-dot{width:8px;height:8px;margin-right:9px;border-radius:50%;background:#47d17f;box-shadow:0 0 0 0 rgba(71,209,127,.6);animation:msping 2.4s infinite}
+@keyframes msping{0%{box-shadow:0 0 0 0 rgba(71,209,127,.6)}80%,100%{box-shadow:0 0 0 8px rgba(71,209,127,0)}}
+.fg-btn{all:unset;display:block;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit}
+@media (min-width:861px){.fg-btn{pointer-events:none}}
+@media (max-width:860px){
+  #menu,#gmenu,.bar .menu,.top .menu{display:none!important}
+  .foot-in{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+  .foot-in>:first-child{margin-bottom:14px}
+  .fgrp{border-top:1px solid var(--line)}
+  .fgrp h3,.fgrp h4{margin:0!important}
+  .fg-btn{box-sizing:border-box;width:100%;min-height:54px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+  .fg-btn::after{content:"";width:9px;height:9px;margin:0 6px 4px 0;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .35s var(--ease)}
+  .fgrp.open .fg-btn::after{transform:rotate(225deg);margin-bottom:-4px}
+  .fgrp ul{display:none!important}
+  .fgrp.open ul{display:grid!important;gap:0!important;padding:0 0 12px}
+  .fgrp li a{display:flex;align-items:center;min-height:44px;font-size:16px}
+  .foot-in>div:last-child:not(.fgrp) li a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+  .foot-in>div:last-child:not(.fgrp){border-top:1px solid var(--line);padding-top:8px}
+  .ms-bar .ms-play{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.ms-dot{animation:none}}
+/* phones: nothing smaller than 13px, labels included */
+@media (max-width:860px){.status,.who dt,.tag,.chip,.av,.tt small,.tt th small,button[data-xp] small,.rail small,.kgrid small{font-size:13px!important}}

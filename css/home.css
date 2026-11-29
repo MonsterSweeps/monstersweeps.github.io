@@ -40,8 +40,8 @@ h3{font-size:21px}
 .top.sc{background:rgba(18,4,31,.72);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 var(--goldLine)}
 .top-in{position:relative;display:flex;align-items:center;gap:20px;width:min(1240px,100%);margin:0 auto;padding:14px 28px;transition:padding .4s}
 .top.sc .top-in{padding-top:9px;padding-bottom:9px}
-.brand{display:inline-flex;align-items:center;gap:11px;font:400 25px/1 var(--lux);letter-spacing:.02em;color:#fff;text-decoration:none;white-space:nowrap}
-.brand b{font-weight:400;color:var(--gold)}
+.brand{display:inline-flex;align-items:center;gap:11px;font:800 24px/1 var(--d);letter-spacing:-.01em;color:#fff;text-decoration:none;white-space:nowrap}
+.brand b{font-weight:800}
 .brand img{filter:drop-shadow(0 5px 12px rgba(0,0,0,.55));transition:transform .6s var(--ease)}
 .brand:hover img{transform:rotate(-7deg) scale(1.07)}
 .nav{display:flex;gap:2px;margin-left:auto}
@@ -145,7 +145,7 @@ h3{font-size:21px}
 .doms li::before{content:"";width:46px;height:46px;border-radius:50%;margin-bottom:6px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='%232a1300' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat,var(--coin);
   box-shadow:var(--coinShadow)}
-.doms b{font:800 clamp(14px,1.2vw,16.5px)/1.2 var(--d);letter-spacing:-.01em;color:#fff;overflow-wrap:anywhere}
+.doms b{font:800 clamp(14px,1.2vw,16.5px)/1.2 var(--d);letter-spacing:-.01em;color:#fff;white-space:nowrap}
 .doms span{font-size:13.5px;color:var(--mute)}
 .shield{display:flex;gap:22px;align-items:flex-start;padding:24px 26px;border-radius:20px;background:linear-gradient(180deg,rgba(255,200,70,.14),rgba(255,200,70,.05));box-shadow:inset 0 0 0 1.5px var(--goldLine2)}
 .shield-i{flex:none;width:52px;height:60px;filter:drop-shadow(0 6px 14px rgba(232,150,15,.4))}
@@ -216,47 +216,97 @@ h3{font-size:21px}
 @media (max-width:860px){
   body{font-size:16.5px}
   .wrap,.top-in,.foot-in{padding-left:18px;padding-right:18px}
-  .sec{padding:84px 0}
-  .sec-head{margin-bottom:44px}
+  .sec{padding:56px 0}
+  .sec-head{margin-bottom:26px}
+  .kicker{font-size:13px;margin-bottom:10px}
+  h2{font-size:clamp(28px,8vw,36px)}
   .nav{display:none}
-  .menu{display:inline-flex}
+  .top-in{padding-top:10px;padding-bottom:10px}
   .brand{font-size:21px}.brand img{width:40px;height:40px}
-  .hero{min-height:0;padding:96px 0 30px}
+  /* hero: text first, tight; the stage art follows */
+  .hero{min-height:0;padding:78px 0 10px}
   .hero-in{grid-template-columns:minmax(0,1fr);gap:0}
   .hero .col{text-align:center}
-  .lede{margin-left:auto;margin-right:auto}
-  .ctas,.trust{justify-content:center}
-  .ctas .btn{flex:1 1 200px}
-  .keyart{margin:20px -18px 0}
+  #h1a{font-size:clamp(34px,9.6vw,44px)}
+  .hero .l2{margin-top:14px;font-size:16.5px}
+  .lede{margin:12px auto 0;font-size:16px}
+  .ctas{justify-content:center;gap:10px;margin-top:22px}
+  .ctas .btn{flex:1 1 0;min-width:0;padding:0 14px;min-height:52px;font-size:15.5px}
+  .trust{justify-content:center;gap:8px;margin-top:18px}
+  .trust li{padding:6px 12px;font-size:13px}
+  .keyart{margin:6px -18px 0}
   .amb{background-position:50% 70%}
   .amb::after{background:linear-gradient(180deg,rgba(18,4,31,.88) 0%,rgba(18,4,31,.6) 45%,rgba(18,4,31,.2) 75%,var(--night) 100%)}
   .beam i{left:30%;width:80vw}.beam i+i{left:10%}
   .scrollcue{display:none}
-  .seal-row{grid-template-columns:minmax(0,1fr)}
-  .seal-king{order:-1;width:170px;justify-self:center;transform:none;margin:0 0 -34px;position:relative;z-index:1}
-  .seal-card,.tcard{padding:26px 22px}
-  .shield{flex-direction:column;gap:14px;padding:20px}
-  .timeline,.steps3{grid-template-columns:minmax(0,1fr);gap:22px}
-  .timeline::before{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto;background:linear-gradient(180deg,var(--gold),rgba(255,200,70,.15))}
-  .timeline li{padding:10px 0 0 66px;min-height:48px}
-  .faq-in{grid-template-columns:minmax(0,1fr);gap:24px}
+  /* platform cards: smaller Kings tucked onto the card edge, buttons side by side */
+  .doors{padding-top:40px}
+  .door3{gap:14px}
+  .door{padding-top:62px}
+  .door-in{padding:24px 18px 18px}
+  .peek{height:96px;top:-74px;right:14px}.d-ca .peek{height:102px;top:-79px}
+  .status{margin-bottom:12px}
+  .dk{font-size:13px}
+  .door h3{font-size:25px;margin-top:6px}
+  .ddom{margin-bottom:10px}
+  .dsum{margin-bottom:12px;font-size:15.5px}
+  .door ul:not(.pgrid){gap:7px;margin-bottom:16px}
+  .door ul:not(.pgrid) li{font-size:15px}
+  .dlogos.pgrid{margin-bottom:16px}
+  .dact{flex-wrap:nowrap;gap:8px}
+  .dact .btn{flex:1 1 0;min-width:0;min-height:48px;padding:0 10px;font-size:14.5px}
+  /* trust: smaller pointing King, compact 2 x 2 seals */
+  .seal-row{grid-template-columns:minmax(0,1fr);margin-bottom:16px}
+  .seal-king{order:-1;width:118px;justify-self:center;transform:none;margin:0 0 -22px;position:relative;z-index:1}
+  .seal-card,.tcard{padding:22px 18px}
+  .seal-card h3{font-size:27px}
+  .seal-card>p{font-size:16px;margin-bottom:14px}
+  .doms{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 18px}
+  .doms li{padding:14px 4px 12px;gap:3px;border-radius:16px;min-width:0}
+  .doms li::before{width:32px;height:32px;margin-bottom:4px;background-size:16px,auto}
+  .doms b{font-size:clamp(12.5px,3.5vw,14px);letter-spacing:-.02em}
+  .doms span{font-size:13px}
+  .shield{flex-direction:column;gap:10px;padding:18px}
+  .shield-i{width:40px;height:46px}
+  .never li:first-child{font-size:17.5px}
+  .tgrid{gap:16px;margin-bottom:16px}
+  .tcard h3{font-size:23px;margin-bottom:10px}
+  .more{min-height:44px;margin-top:8px}
+  .timeline,.steps3{grid-template-columns:minmax(0,1fr);gap:16px}
+  .timeline{margin-top:14px}
+  .timeline::before{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto;background:linear-gradient(180deg,var(--gold),rgba(255,200,70,.15))}
+  .timeline li,.steps3 li{padding:8px 0 0 58px;min-height:44px;font-size:15.5px}
+  .timeline li::before,.steps3 li::before{width:42px;height:42px;font-size:17px}
+  .steps3{margin:14px 0 18px}
+  .wrong{margin-bottom:16px}
+  .help2,.help{padding:14px 16px;font-size:15.5px}
+  .help2 a,.help a{display:inline-flex;align-items:center;min-height:40px}
+  /* FAQ: smaller proud King */
+  .faqsec{padding-top:40px}
+  .faq-in{grid-template-columns:minmax(0,1fr);gap:16px}
   .faq-side{position:static;text-align:center}
-  .faq-king{width:190px;margin:20px auto 0}
-  .faq summary{padding:18px 54px 18px 20px;font-size:16.5px}
-  .faq details p{padding:0 20px 20px}
-  .foot{padding-bottom:40px}
-  .foot-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
-  .foot-brand{grid-column:1/-1}
+  .faq-king{width:140px;margin:12px auto 0}
+  .faq{gap:10px}
+  .faq summary{padding:16px 50px 16px 18px;font-size:16px}
+  .faq details p{padding:0 18px 18px;font-size:15.5px}
+  .faq-in .help{margin-top:16px}
+  /* footer: brand, small King, then tap-to-open groups (js/shell.js) */
+  .foot{margin-top:10px;padding:40px 0 24px}
+  .foot-brand p{font-size:15px}
+  .foot-king{width:84px;margin-top:10px}
+  .foot h3{margin:0;font-size:13px}
+  .legal{margin-top:20px;padding:18px 18px 0;font-size:13px}
 }
-@media (max-width:520px){
+@media (max-width:360px){
   .doms{grid-template-columns:minmax(0,1fr)}
-  .doms li{grid-template-columns:46px minmax(0,1fr);justify-items:start;text-align:left;align-items:center;column-gap:14px;padding:14px 16px}
+  .doms li{grid-template-columns:32px minmax(0,1fr);justify-items:start;text-align:left;align-items:center;column-gap:12px;padding:10px 14px}
   .doms li::before{grid-row:span 2;margin:0}
-  .door{padding-top:84px}
-  .door-in{padding:28px 20px 22px}
-  .peek{height:122px;top:-98px;right:12px}.d-ca .peek{height:130px;top:-104px}
-  .door h3{font-size:26px}
-  .dact .btn{flex:1 1 100%}
+  .doms b{font-size:15px}
+}
+@media (max-width:380px){
+  .ctas{flex-direction:column}
+  .ctas .btn{flex:1 1 auto;width:100%}
+  .dact .btn{font-size:13.5px;padding:0 6px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

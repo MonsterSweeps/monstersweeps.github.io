@@ -1,5 +1,5 @@
 /* MonsterSweeps mobile shell, shared by every page.
-   On phones and small tablets (<= 860px): a slim bottom bar with "Our platforms" and "Menu" that stays in thumb reach
+   On phones and small tablets (<= 860px): a slim bottom bar with "Help 24/7" and "Menu" that stays in thumb reach
    (hides while you scroll down to read, comes back when you scroll up or reach the end), and a full-screen menu
    sheet. The page headers' own "Menu" buttons open the same sheet. Styles live in /css/tokens.css (.ms-*). */
 (function () {
@@ -15,7 +15,7 @@
   function el(html) { var t = d.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
 
   var bar = el('<div class="ms-bar" role="navigation" aria-label="Quick actions">' +
-    '<a class="ms-play" href="/#doors">Our platforms</a>' +
+    '<a class="ms-play" href="/contact.html"><span class="ms-dot" aria-hidden="true"></span>Help 24/7</a>' +
     '<button class="ms-menu" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ms-sheet"><span class="ms-burger" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button></div>');
 
   var items = LINKS.map(function (l) {
@@ -74,6 +74,18 @@
     if (!hb) return;
     e.preventDefault(); e.stopPropagation(); open(hb);
   }, true);
+
+  /* ---- footer link groups: on phones each heading becomes a tap-to-open row (CSS decides by width);
+     the Contact group with the help line always stays open ---- */
+  [].forEach.call(d.querySelectorAll('.foot-in > nav, .foot-in > div'), function (g, i) {
+    var h = g.querySelector('h3,h4'), ul = g.querySelector('ul');
+    if (!h || !ul || /contact/i.test(h.textContent)) return;
+    var id = 'fg-' + i; ul.id = id; g.classList.add('fgrp');
+    var b = d.createElement('button'); b.type = 'button'; b.className = 'fg-btn';
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id); b.textContent = h.textContent;
+    h.textContent = ''; h.appendChild(b);
+    b.addEventListener('click', function () { var o = g.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  });
 
   /* ---- bottom bar: hide while reading down, show on the way back up and at the end ---- */
   var lastY = scrollY, ticking = false;
